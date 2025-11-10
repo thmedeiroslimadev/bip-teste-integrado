@@ -1,0 +1,80 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+  color: #0f172a;
+  font-family: "Inter", "Segoe UI", Tahoma, sans-serif;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header {
+  background: #1b7ced;
+  color: #fff;
+  padding: 1.5rem clamp(1.5rem, 4vw, 3rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  box-shadow: 0 4px 12px rgba(27, 124, 237, 0.3);
+
+  .brand {
+    h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+    }
+
+    p {
+      margin: 0.25rem 0 0;
+      opacity: 0.85;
+    }
+  }
+
+  nav {
+    margin-left: auto;
+    display: flex;
+    gap: 1rem;
+
+    a {
+      color: #fff;
+      text-decoration: none;
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      transition: background 0.2s ease, transform 0.2s ease;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.15);
+        transform: translateY(-1px);
+      }
+
+      &.active {
+        background: rgba(255, 255, 255, 0.25);
+      }
+    }
+  }
+}
+
+main {
+  flex: 1;
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  background: #0f172a;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+button {
+  font-family: inherit;
+}
+
+input,
+textarea {
+  font-family: inherit;
+}

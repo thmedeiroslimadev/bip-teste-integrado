@@ -1,0 +1,57 @@
+<div class="page">
+  <section class="status" *ngIf="health">
+    <h2>Status do Backend</h2>
+    <div class="status-grid">
+      <div><strong>Status:</strong> <span [class.ok]="health?.status === 'UP'" [class.down]="health?.status !== 'UP'">{{ health?.status }}</span></div>
+      <div><strong>EJB:</strong> {{ health?.ejb }}</div>
+      <div><strong>WildFly:</strong> {{ health?.wildfly }}</div>
+      <div class="message">{{ health?.message }}</div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <button type="button" (click)="loadBeneficios()">Atualizar Lista</button>
+    <div class="links">
+      <a routerLink="/beneficios/novo" class="btn">Novo Benefício</a>
+      <a routerLink="/beneficios/transferencia" class="btn">Transferência</a>
+    </div>
+  </div>
+
+  <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+  <div *ngIf="loading" class="alert alert-info">Carregando benefícios...</div>
+
+  <div class="list-wrapper" *ngIf="!loading">
+    <table class="beneficios-table" *ngIf="beneficios.length > 0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nome</th>
+          <th>Valor</th>
+          <th>Ativo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of beneficios" (click)="select(item)" [class.selected]="selected?.id === item.id">
+          <td>{{ item.id }}</td>
+          <td>{{ item.nome }}</td>
+          <td>{{ item.valor | currency:'BRL':'symbol':'1.2-2' }}</td>
+          <td>{{ item.ativo ? 'Sim' : 'Não' }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p *ngIf="beneficios.length === 0 && !error" class="empty">Nenhum benefício cadastrado.</p>
+
+    <aside class="details" *ngIf="selected">
+      <h3>Detalhes</h3>
+      <ul>
+        <li><strong>ID:</strong> {{ selected?.id }}</li>
+        <li><strong>Nome:</strong> {{ selected?.nome }}</li>
+        <li><strong>Descrição:</strong> {{ selected?.descricao || '—' }}</li>
+        <li><strong>Valor:</strong> {{ selected?.valor | currency:'BRL':'symbol':'1.2-2' }}</li>
+        <li><strong>Ativo:</strong> {{ selected?.ativo ? 'Sim' : 'Não' }}</li>
+        <li><strong>Versão:</strong> {{ selected?.version ?? '—' }}</li>
+      </ul>
+    </aside>
+  </div>
+</div>

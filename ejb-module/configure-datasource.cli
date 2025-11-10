@@ -1,0 +1,29 @@
+# Script CLI para configurar DataSource no WildFly
+embed-server --server-config=standalone.xml --std-out=echo
+
+# Adicionar driver PostgreSQL
+/subsystem=datasources/jdbc-driver=postgresql:add(driver-name=postgresql, \
+    driver-module-name=org.postgresql, \
+    driver-class-name=org.postgresql.Driver, \
+    driver-xa-datasource-class-name=org.postgresql.xa.PGXADataSource)
+
+# Adicionar DataSource
+data-source add \
+    --name=BeneficiosDS \
+    --jndi-name=java:jboss/datasources/BeneficiosDS \
+    --driver-name=postgresql \
+    --connection-url=jdbc:postgresql://${env.DB_HOST:postgres}:${env.DB_PORT:5432}/${env.DB_NAME:beneficio_db} \
+    --user-name=${env.DB_USER:postgres} \
+    --password=${env.DB_PASSWORD:postgres123} \
+    --use-ccm=true \
+    --max-pool-size=25 \
+    --blocking-timeout-wait-millis=5000 \
+    --enabled=true \
+    --exception-sorter-class-name=org.jboss.jca.adapters.jdbc.extensions.postgres.PostgreSQLExceptionSorter \
+    --valid-connection-checker-class-name=org.jboss.jca.adapters.jdbc.extensions.postgres.PostgreSQLValidConnectionChecker
+
+# Testar conexão
+/subsystem=datasources/data-source=BeneficiosDS:test-connection-in-pool
+
+stop-embedded-server
+

@@ -1,0 +1,119 @@
+# ===================================
+# Build & Dependencies
+# ===================================
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Java
+*.class
+
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+package-lock.json.lock
+.angular/
+dist/
+
+# ===================================
+# Artifacts (except tools/ and ejb-module/postgresql driver)
+# ===================================
+*.jar
+!tools/*.jar
+!ejb-module/postgresql-*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# ===================================
+# Logs & Temporary Files
+# ===================================
+*.log
+logs/
+*.tmp
+*.bak
+*.swp
+*.orig
+*.temp
+.cache/
+hs_err_pid*
+
+# ===================================
+# WildFly & Application Server
+# ===================================
+wildfly-*/
+jboss/
+.jbosscache/
+standalone/
+!scripts/*.cli
+
+# ===================================
+# Database
+# ===================================
+postgres_data/
+*.sql.backup
+*.db
+db/data/
+
+# ===================================
+# Docker & Environment
+# ===================================
+.env
+.env.local
+.env.*.local
+docker-compose.override.yml
+
+# ===================================
+# IDE & Editor
+# ===================================
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# VSCode
+.vscode/
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# Vim
+*.swp
+*.swo
+*~
+
+# ===================================
+# OS Specific
+# ===================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===================================
+# Test & Coverage
+# ===================================
+coverage/
+.nyc_output/
+*.coveragerc
+test-results/
+
+# ===================================
+# Other
+# ===================================
+.java-version
+build/
+out/

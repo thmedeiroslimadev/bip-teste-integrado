@@ -1,0 +1,371 @@
+{
+  "info": {
+    "name": "Beneficio EJB API",
+    "description": "Testes do BeneficioEjbService via REST API\n\nPré-requisitos:\n- WildFly rodando na porta 8080\n- PostgreSQL rodando no Docker\n- Backend Spring Boot rodando na porta 8081",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "1"
+  },
+  "item": [
+    {
+      "name": "01 - Health Check",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"EJB is connected\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.status).to.eql(\"UP\");",
+              "    pm.expect(jsonData.ejb).to.eql(\"Connected\");",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/v1/beneficios/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "v1", "beneficios", "health"]
+        },
+        "description": "Verifica se o serviço está UP e se o EJB está conectado"
+      },
+      "response": []
+    },
+    {
+      "name": "02 - Buscar Benefício 1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Benefício encontrado\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"id\");",
+              "    pm.expect(jsonData).to.have.property(\"nome\");",
+              "    pm.expect(jsonData).to.have.property(\"valor\");",
+              "    pm.expect(jsonData.id).to.eql(1);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/v1/beneficios/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "v1", "beneficios", "1"]
+        },
+        "description": "Busca o benefício com ID 1"
+      },
+      "response": []
+    },
+    {
+      "name": "03 - Buscar Benefício 2",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Benefício encontrado\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.id).to.eql(2);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/v1/beneficios/2",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "v1", "beneficios", "2"]
+        },
+        "description": "Busca o benefício com ID 2"
+      },
+      "response": []
+    },
+    {
+      "name": "04 - Criar Novo Benefício",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test(\"Benefício criado\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"id\");",
+              "    pm.expect(jsonData.nome).to.eql(\"Beneficio Postman\");",
+              "    pm.expect(jsonData.valor).to.eql(1500);",
+              "    pm.expect(jsonData.ativo).to.be.true;",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Beneficio Postman\",\n  \"descricao\": \"Criado via Postman\",\n  \"valor\": 1500.00\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/v1/beneficios",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "v1", "beneficios"]
+        },
+        "description": "Cria um novo benefício no banco de dados"
+      },
+      "response": []
+    },
+    {
+      "name": "05 - Transferir R$ 100 (1 -> 2)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Transferência realizada\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.message).to.include(\"sucesso\");",
+              "    pm.expect(jsonData).to.have.property(\"origem\");",
+              "    pm.expect(jsonData).to.have.property(\"destino\");",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fromId\": 1,\n  \"toId\": 2,\n  \"amount\": 100.00\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/v1/beneficios/transfer",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "v1", "beneficios", "transfer"]
+        },
+        "description": "Transfere R$ 100 do benefício 1 para o benefício 2"
+      },
+      "response": []
+    },
+    {
+      "name": "06 - Buscar Benefício Inexistente",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 404\", function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "",
+              "pm.test(\"Erro apropriado\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"error\");",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/v1/beneficios/999",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "v1", "beneficios", "999"]
+        },
+        "description": "Tenta buscar um benefício que não existe (deve retornar 404)"
+      },
+      "response": []
+    },
+    {
+      "name": "07 - Transferir - Saldo Insuficiente",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Erro de saldo insuficiente\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.error).to.include(\"insuficiente\");",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fromId\": 2,\n  \"toId\": 1,\n  \"amount\": 999999.00\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/v1/beneficios/transfer",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "v1", "beneficios", "transfer"]
+        },
+        "description": "Tenta fazer transferência com saldo insuficiente (deve retornar 400)"
+      },
+      "response": []
+    },
+    {
+      "name": "08 - Transferir - IDs Iguais",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Erro de IDs iguais\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.error).to.include(\"mesmo benefício\");",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fromId\": 1,\n  \"toId\": 1,\n  \"amount\": 50.00\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/v1/beneficios/transfer",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "v1", "beneficios", "transfer"]
+        },
+        "description": "Tenta fazer transferência para o mesmo benefício (deve retornar 400)"
+      },
+      "response": []
+    },
+    {
+      "name": "09 - Transferir - Valor Negativo",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Erro de valor negativo\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.error).to.include(\"positivo\");",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fromId\": 1,\n  \"toId\": 2,\n  \"amount\": -50.00\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/v1/beneficios/transfer",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "v1", "beneficios", "transfer"]
+        },
+        "description": "Tenta fazer transferência com valor negativo (deve retornar 400)"
+      },
+      "response": []
+    }
+  ]
+}
+

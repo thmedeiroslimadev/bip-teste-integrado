@@ -1,0 +1,34 @@
+<div class="page">
+  <h2>Cadastrar Benefício</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="field">
+      <label for="nome">Nome *</label>
+      <input id="nome" type="text" formControlName="nome" placeholder="Ex: Benefício Alimentação" />
+      <small *ngIf="form.get('nome')?.invalid && form.get('nome')?.touched">
+        Informe um nome com pelo menos 3 caracteres.
+      </small>
+    </div>
+
+    <div class="field">
+      <label for="descricao">Descrição</label>
+      <textarea id="descricao" formControlName="descricao" rows="3" placeholder="Detalhes do benefício"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="valor">Valor *</label>
+      <input id="valor" type="number" formControlName="valor" step="0.01" min="0" placeholder="Ex: 1500" />
+      <small *ngIf="form.get('valor')?.invalid && form.get('valor')?.touched">
+        Informe um valor maior ou igual a zero.
+      </small>
+    </div>
+
+    <div class="actions">
+      <button type="submit" [disabled]="saving">{{ saving ? 'Salvando...' : 'Salvar' }}</button>
+      <button type="button" class="secondary" (click)="voltar()">Voltar</button>
+    </div>
+  </form>
+
+  <div *ngIf="success" class="alert alert-success">{{ success }}</div>
+  <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+</div>

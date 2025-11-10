@@ -1,0 +1,37 @@
+<div class="page">
+  <h2>Transferir Valores</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="field-grid">
+      <div class="field">
+        <label for="fromId">ID Origem *</label>
+        <input id="fromId" type="number" formControlName="fromId" min="1" />
+        <small *ngIf="form.get('fromId')?.invalid && form.get('fromId')?.touched">Informe o ID do benefício origem.</small>
+      </div>
+
+      <div class="field">
+        <label for="toId">ID Destino *</label>
+        <input id="toId" type="number" formControlName="toId" min="1" />
+        <small *ngIf="form.get('toId')?.invalid && form.get('toId')?.touched">Informe o ID do benefício destino.</small>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="amount">Valor *</label>
+      <input id="amount" type="number" formControlName="amount" step="0.01" min="0.01" />
+      <small *ngIf="form.get('amount')?.invalid && form.get('amount')?.touched">Informe um valor maior que zero.</small>
+    </div>
+
+    <div class="actions">
+      <button type="submit" [disabled]="processing">{{ processing ? 'Processando...' : 'Transferir' }}</button>
+      <button type="button" class="secondary" (click)="voltar()">Voltar</button>
+    </div>
+  </form>
+
+  <div *ngIf="success" class="alert alert-success">
+    <h3>Transferência concluída!</h3>
+    <pre>{{ success | json }}</pre>
+  </div>
+
+  <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+</div>

@@ -1,0 +1,21 @@
+<div class="app-shell">
+  <header>
+    <div class="brand">
+      <h1>Benefícios</h1>
+      <p>Ecosistema BIP • EJB + Spring Boot + Angular</p>
+    </div>
+    <nav>
+      <a routerLink="/beneficios" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Listagem</a>
+      <a routerLink="/beneficios/novo" routerLinkActive="active">Novo</a>
+      <a routerLink="/beneficios/transferencia" routerLinkActive="active">Transferência</a>
+    </nav>
+  </header>
+
+  <main>
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer>
+    <small>Desenvolvido para testes com WildFly &amp; EJB • {{ currentYear }}</small>
+  </footer>
+</div>
